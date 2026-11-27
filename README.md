@@ -11,7 +11,7 @@ used.
 
 | File | Purpose |
 | --- | --- |
-| `ag95_repo_base/main.py` | Minimal PySide6 GUI entry point |
+| `ag95_repo_base/main.py` | Minimal PySide6 GUI entry point; also makes sure the Windows taskbar icon shows up (see below) |
 | `ag95_repo_base/icon.ico` | Multi-size application/taskbar icon |
 | `ag95_repo_base/version.txt` | Version shown in the window title; also the wheel version |
 | `requirements.txt` | Python dependencies; also the wheel dependencies |
@@ -63,6 +63,17 @@ which `install.sh` creates. Run `chmod +x BUILD_*.sh` once, or start them with
 
 The install scripts work from the repository root or from a folder called
 `_install` or `_install_templates`.
+
+## Windows taskbar icon
+
+`main.py` does two things for the taskbar icon on Windows:
+
+- `set_windows_app_id()` gives the app its own taskbar identity, so the window
+  icon (not Python's) is used when the app runs from source.
+- `add_taskbar_button()` asks Windows directly to add the taskbar icon
+  (`ITaskbarList::AddTab`). It is called 0.5 s, 2 s and 5 s after the window
+  is shown, because on slower machines Windows sometimes randomly misses the
+  icon at startup. If the icon is already there, the call does nothing.
 
 ## Building wheels
 
